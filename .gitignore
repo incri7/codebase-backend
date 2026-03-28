@@ -1,0 +1,75 @@
+# ─── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ─── Virtual Environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ─── Environment & Secrets ────────────────────────────────────────────────────
+.env
+.env.*
+.env\ copy
+settings-local.yaml
+settings-me.yaml
+
+# ─── Local Data (Qdrant DB, uploaded files, session data) ─────────────────────
+local_data/
+Data/
+tiktoken_cache/
+models/
+
+# ─── Logs & Crash Reports ─────────────────────────────────────────────────────
+logs/
+*.log
+crash_log*.txt
+server_*.txt
+
+# ─── Scratch / Debug Scripts ──────────────────────────────────────────────────
+inspect_node.py
+test_di.py
+=1.9.1
+
+# ─── Documents (not to be committed) ─────────────────────────────────────────
+*.pdf
+*.doc
+*.docx
+*.csv
+*.xlsx
+*.xls
+
+# ─── IDE ──────────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+.fleet/
+/.run/
+
+# ─── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── Test / Coverage ──────────────────────────────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+/coverage.xml
+/htmlcov/
+/tests-results.xml
+/.python-version
+
+# ─── Misc ─────────────────────────────────────────────────────────────────────
+*.png
+marker_test/
+media/
+root/

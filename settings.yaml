@@ -1,0 +1,66 @@
+# Core configuration for the Conversational AI Platform with RAG Integration.
+# Based on PrivateGPT, simplified for clarity.
+
+server:
+  env_name: ${APP_ENV:prod}
+  port: ${PORT:8000}
+  cors:
+    enabled: true
+    allow_origins: ["*"]
+    allow_methods: ["*"]
+    allow_headers: ["*"]
+  auth:
+    enabled: false
+    secret: "Basic c2VjcmV0OmtleQ=="
+
+data:
+  local_ingestion:
+    enabled: true
+    allow_ingest_from: ["*"]
+  local_data_folder: local_data/app
+
+llm:
+  mode: gemini # default to gemini since api key is preset
+  max_new_tokens: 1024
+  context_window: 16384
+  temperature: 0.1
+
+rag:
+  similarity_top_k: 5
+  similarity_value: 0.40
+  rerank:
+    enabled: false
+
+embedding:
+  mode: huggingface
+  ingest_mode: simple
+  embed_dim: 384 # Dimension for BAAI/bge-small-en-v1.5
+
+chunking:
+  chunk_size: 512
+  chunk_overlap: 64
+
+vectorstore:
+  database: qdrant
+
+nodestore:
+  database: simple
+
+qdrant:
+  path: local_data/qdrant
+
+openai:
+  api_key: ${OPENAI_API_KEY:}
+  model: gpt-4o
+  embedding_api_key: ${OPENAI_API_KEY:}
+
+gemini:
+  api_key: ${GEMINI_API_KEY:}
+  model: models/gemini-2.5-flash
+  embedding_model: text-embedding-004
+
+# Feature 4, 5, 6 placeholder settings (to be implemented)
+summarization:
+  enabled: true
+  prompt: "Provide a comprehensive summary of the following conversation, highlighting Key Topics, Decisions, and Action Items."
+  auto_ingest: true

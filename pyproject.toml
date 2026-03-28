@@ -1,0 +1,152 @@
+[tool.poetry]
+name = "ai-platform"
+version = "0.6.2"
+description = "AI Platform"
+authors = ["ExampleAuthor <hi@ExampleAuthor.ai>"]
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.13"
+fastapi = { extras = ["all"], version = "^0.111.0" }
+python-multipart = "^0.0.9"
+injector = "^0.21.0"
+pyyaml = "^6.0.1"
+watchdog = "^4.0.1"
+python-dotenv = "^1.1.0"
+llama-index-core = "^0.10.52"
+llama-index-readers-file = "^0.1.27"
+llama-index-llms-gemini = "^0.1.11"
+llama-index-embeddings-gemini = "^0.1.8"
+llama-index-vector-stores-qdrant = "^0.2.10"
+google-generativeai = "^0.5.4"
+qdrant-client = "1.11.0"
+psycopg2-binary = "^2.9.9"
+psycopg2 = "^2.9.9"
+sqlalchemy = { extras = ["asyncio"], version = "^2.0.30" }
+alembic = "^1.14.0"
+redis = "^6.4.0"
+streamlit = "^1.35.0"
+requests = "^2.32.3"
+sseclient-py = "^1.8.0"
+aiohttp = "^3.9.5"
+httpx = "^0.27.0"
+aiofiles = "^23.2.1"
+transformers = "^4.41.0"
+torch = "^2.3.0"
+
+[tool.poetry.extras]
+llms-gemini = ["llama-index-llms-gemini", "google-generativeai"]
+embeddings-gemini = ["llama-index-embeddings-gemini"]
+vector-stores-qdrant = ["llama-index-vector-stores-qdrant"]
+
+[tool.poetry.group.dev.dependencies]
+black = "^22"
+mypy = "^1.2"
+pre-commit = "^2"
+pytest = "^7"
+pytest-cov = "^3"
+ruff = "^0"
+pytest-asyncio = "^0.21.1"
+types-pyyaml = "^6.0.12.12"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+# Packages configs
+
+## coverage
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+skip_empty = true
+precision = 2
+
+## black
+
+[tool.black]
+target-version = ['py311']
+
+## ruff
+# Recommended ruff config for now, to be updated as we go along.
+[tool.ruff]
+target-version = 'py311'
+
+# See all rules at https://beta.ruff.rs/docs/rules/
+lint.select = [
+    "E", # pycodestyle
+    "W", # pycodestyle
+    "F", # Pyflakes
+    "B", # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "D", # pydocstyle
+    "I", # isort
+    "SIM", # flake8-simplify
+    "TCH", # flake8-type-checking
+    "TID", # flake8-tidy-imports
+    "Q", # flake8-quotes
+    "UP", # pyupgrade
+    "PT", # flake8-pytest-style
+    "RUF", # Ruff-specific rules
+]
+
+lint.ignore = [
+    "E501", # "Line too long"
+    # -> line length already regulated by black
+    "PT011", # "pytest.raises() should specify expected exception"
+    # -> would imply to update tests every time you update exception message
+    "SIM102", # "Use a single `if` statement instead of nested `if` statements"
+    # -> too restrictive,
+    "D100",
+    "D101",
+    "D102",
+    "D103",
+    "D104",
+    "D105",
+    "D106",
+    "D107"
+    # -> "Missing docstring in public function too restrictive"
+]
+
+[tool.ruff.lint.pydocstyle]
+# Automatically disable rules that are incompatible with Google docstring convention
+convention = "google"
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 88
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.flake8-type-checking]
+strict = true
+runtime-evaluated-base-classes = ["pydantic.BaseModel"]
+# Pydantic needs to be able to evaluate types at runtime
+# see https://pypi.org/project/flake8-type-checking/ for flake8-type-checking documentation
+# see https://beta.ruff.rs/docs/settings/#flake8-type-checking-runtime-evaluated-base-classes for ruff documentation
+
+[tool.ruff.lint.per-file-ignores]
+# Allow missing docstrings for tests
+"tests/**/*.py" = ["D1"]
+
+## mypy
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+check_untyped_defs = false
+explicit_package_bases = true
+warn_unused_ignores = false
+exclude = ["tests"]
+
+[tool.mypy-llama-index]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = [
+    "--import-mode=importlib",
+]
